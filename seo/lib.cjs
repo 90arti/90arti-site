@@ -3,7 +3,7 @@
 // Veri kaynakları (API-Football, Sportmonks) adları yerel/İngilizce veriyor. Veritabanındaki ad DEĞİŞMEZ (eşleştirme kodları ona bakıyor);
 // yalnız ekranda ve bildirim metninde çevrilir. Bu dosyanın aynısı sunucuda: supabase/functions/sync/teamnames.ts (değişince ikisini de güncelle).
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.isDirGroup = exports.COUNTRY_TR = exports.PRIORITY = void 0;
+exports.weekGroup = exports.isDirGroup = exports.COUNTRY_TR = exports.PRIORITY = void 0;
 exports.trTeam = trTeam;
 exports.searchVariants = searchVariants;
 exports.trJson = trJson;
@@ -286,6 +286,10 @@ const DIR_TR = { north: 'Kuzey', northern: 'Kuzey', south: 'Güney', southern: '
 // tur adı bir grubu mu gösteriyor (maç listesinde gruplar ayrı başlık altında)
 const isDirGroup = (r) => !!r && /^Group (North|South|East|West|Northern|Southern)\s*-\s*\d+$/i.test(r);
 exports.isDirGroup = isDirGroup;
+// Haftası olan renkli/adlı gruplar (2. Lig "Red Group - 14" / "White Group - 14"): ana listede her grup ayrı başlık
+// (29 Kasım 2026, kullanıcı mesajı: "Türkiye ikinci ligi kırmızı ve beyaz grup gibi ayırsanız"). Anahtar haftasız grup adı.
+const weekGroup = (r) => { const m = r?.match(/^(.*\b(?:Red|White|Kırmızı|Beyaz) Group)\s*-\s*\d+$/i); return m ? m[1] : null; };
+exports.weekGroup = weekGroup;
 function roundTR(r) {
     if (!r)
         return '';
