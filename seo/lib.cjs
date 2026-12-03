@@ -196,6 +196,8 @@ function searchVariants(q) {
 const KEYS_RE = /"(name|home_name|away_name|team_name)"(\s*):(\s*)"((?:[^"\\]|\\.)*)"/g;
 const ANY = new RegExp([...Object.keys(EXACT), ...Object.keys(NAT), ...WORDS.map(([a]) => a)].map(ESC).join('|'));
 function trJson(text) {
+    if (!text.includes('name"'))
+        return text; // ad alanı yoksa (haber başlıkları…) büyük aramaya hiç girme (3 Aralık 2026: 94 KB'ta ~220 ms)
     if (!ANY.test(text))
         return text;
     return text.replace(KEYS_RE, (all, k, s1, s2, v) => {
