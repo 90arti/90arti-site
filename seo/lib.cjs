@@ -24,6 +24,7 @@ const EXACT = {
     'Ankara Karayollari': 'Ankara Karayolları', 'Bahcelievler': 'Bahçelievler', 'Muratpasa': 'Muratpaşa', 'Yesilyurt': 'Yeşilyurt', 'Kagitspor': 'Kağıtspor', 'Duzce': 'Düzce',
     'Sanliurfa B.Sehir Bld.': 'Şanlıurfa B.Şehir Bld.', 'Onikisubat': 'Onikişubat', 'Karapinar Anadolu': 'Karapınar Anadolu', 'Kilis Genclik': 'Kilis Gençlik', 'Gaziantep Genclik': 'Gaziantep Gençlik',
     'Siran Akademi': 'Şiran Akademi', 'Altinordu': 'Altınordu', 'Afyon Bld. Yuntas': 'Afyon Bld. Yüntaş', 'Aydin B.Sehir Bld.': 'Aydın B.Şehir Bld.', 'Bodrum Dogus': 'Bodrum Doğuş', 'Izmir DSI': 'İzmir DSİ',
+    'Muş Sport Klübü': 'Muşspor', // 3 Aralık 2026 Play yorumu (Melek Usalan): kulübün kısa adı
     'FK Crvena Zvezda': 'Kızılyıldız', 'Crvena Zvezda': 'Kızılyıldız', 'Crvena Zvezda Belgrade': 'Kızılyıldız', 'Red Star Belgrade': 'Kızılyıldız', 'Crvena Zvezda mts': 'Kızılyıldız',
     'Dynamo Kyiv': 'Dinamo Kiev', 'Dynamo Kiev': 'Dinamo Kiev',
     'FC Copenhagen': 'Kopenhag', 'FC Kobenhavn': 'Kopenhag', 'FC København': 'Kopenhag',
