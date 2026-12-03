@@ -195,19 +195,23 @@ function searchVariants(q) {
 // Sunucudan gelen JSON metnindeki takım adı alanları (name, home_name, away_name, team_name): ayrıştırmadan, yalnız metin değişimiyle.
 // Hızlı ön kontrol: metinde çevrilecek bir kelime hiç yoksa dokunulmaz.
 const KEYS_RE = /"(name|home_name|away_name|team_name)"(\s*):(\s*)"((?:[^"\\]|\\.)*)"/g;
-const ANY = new RegExp([...Object.keys(EXACT), ...Object.keys(NAT), ...WORDS.map(([a]) => a)].map(ESC).join('|'));
+// 3 Aralık 2026 gece (yönetici telefonunda maç sayfasında 1-1,6 sn donma): bütün adlardan kurulmuş dev "herhangi biri geçiyor mu"
+// araması (ANY) telefonda (Hermes, JIT yok) metnin her harfinde yüzlerce adı deniyordu: 146 KB dakika istatistiğinde ~0,8-1,1 sn.
+// Kaldırıldı: yalnız ad alanlarının değeri (önbellekli trTeam) çevrilir; sonuç birebir aynı, süre ~2 ms.
 function trJson(text) {
     if (!text.includes('name"'))
-        return text; // ad alanı yoksa (haber başlıkları…) büyük aramaya hiç girme (3 Aralık 2026: 94 KB'ta ~220 ms)
-    if (!ANY.test(text))
-        return text;
+        return text; // ad alanı yoksa (haber başlıkları…) hiç bakma
     return text.replace(KEYS_RE, (all, k, s1, s2, v) => {
         let raw;
-        try {
-            raw = JSON.parse(`"${v}"`);
-        }
-        catch {
-            return all;
+        if (v.indexOf('\\') < 0)
+            raw = v;
+        else {
+            try {
+                raw = JSON.parse(`"${v}"`);
+            }
+            catch {
+                return all;
+            }
         }
         const t = trTeam(raw);
         return t === raw ? all : `"${k}"${s1}:${s2}${JSON.stringify(t)}`;
