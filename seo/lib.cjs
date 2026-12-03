@@ -84,6 +84,23 @@ const LEAGUES = {
     '3. Lig - Group 1': '3. Lig 1. Grup', '3. Lig - Group 2': '3. Lig 2. Grup', '3. Lig - Group 3': '3. Lig 3. Grup', 'U19 league': 'U19 Ligi',
 };
 Object.assign(EXACT, LEAGUES);
+// 3 Aralık 2026 (kullanıcı: widget'ta "U19 League" İngilizce kalıyordu): sık görülen İngilizce lig adları.
+// Lig sırası (leagues.ts priorityOf) adla da bakıyor → yalnız sırayı DEĞİŞTİRMEYEN çeviriler (numaralı "First League/Division 1" YOK:
+// "1. Lig" olunca ikinci kademe sayılıyordu; "Premier League 2"/"Super League 2" YOK: "league 2" kuralı). Aramaya karıştırılmaz (LG2).
+// Sunucu kopyasına (supabase/functions/sync/teamnames.ts) EKLENMEDİ: bildirim metninde "FA Cup" → "FA Kupa" olurdu.
+const LG2 = {
+    'U19 League': 'U19 Ligi', 'Premier League': 'Premier Lig', 'Super League': 'Süper Lig', 'Super League 1': 'Süper Lig 1',
+    'Superliga': 'Süper Lig', 'Super Liga': 'Süper Lig', 'Pro League': 'Pro Lig', 'Cup': 'Kupa', 'League Cup': 'Lig Kupası', 'Super Cup': 'Süper Kupa',
+    'Premier League Cup': 'Premier Lig Kupası', 'Serie A Women': 'Serie A Kadın', 'Super League Women': 'Süper Lig Kadın',
+    'Premier League Women': 'Premier Lig Kadın', 'Friendlies Women': 'Kadın Hazırlık Maçları', 'UEFA Champions League Women': 'UEFA Kadınlar Şampiyonlar Ligi',
+    'UEFA Nations League - Women': 'UEFA Kadınlar Uluslar Ligi', 'CAF Champions League': 'CAF Şampiyonlar Ligi', 'CAF Confederation Cup': 'CAF Konfederasyon Kupası',
+    'AFC Champions League Elite': 'AFC Şampiyonlar Ligi Elite', 'AFC Champions League Two': 'AFC Şampiyonlar Ligi 2', 'CONCACAF Nations League': 'CONCACAF Uluslar Ligi',
+    'Africa Cup of Nations - Qualification': 'Afrika Uluslar Kupası Elemeleri', 'World Cup - U17': 'U17 Dünya Kupası',
+    'UEFA U19 Championship - Qualification': 'UEFA U19 Avrupa Şampiyonası Elemeleri', 'UEFA U17 Championship - Qualification': 'UEFA U17 Avrupa Şampiyonası Elemeleri',
+};
+for (const [k, v] of Object.entries(LG2))
+    if (!EXACT[k])
+        EXACT[k] = v;
 // Kelime → Türkçe (şehir adları; kulüp adının içinde geçince). Kişi adı olabilecek kelimeler (Sofia…) burada YOK, yukarıda tam adla.
 const WORDS = [
     ['Praha', 'Prag'], ['Prague', 'Prag'], ['Bucuresti', 'Bükreş'], ['București', 'Bükreş'], ['Bucharest', 'Bükreş'],
@@ -152,7 +169,7 @@ function searchVariants(q) {
     if (fq.length < 3)
         return [];
     if (!REV_FULL)
-        REV_FULL = [...Object.entries(EXACT), ...Object.entries(NAT)].map(([src, tr]) => [fold(tr), src]);
+        REV_FULL = [...Object.entries(EXACT).filter(([k]) => !(k in LG2)), ...Object.entries(NAT)].map(([src, tr]) => [fold(tr), src]);
     const out = new Set();
     // tam ad ya da adın başı ("kızıl" → Crvena Zvezda)
     for (const [tr, src] of REV_FULL)
