@@ -50,6 +50,7 @@
 1796322005 _expo/static/js/web/[id]-367b664940d7739a902a205fa3b67f11.js
 1796165284 _expo/static/js/web/[id]-3871a8280fbbefd8ba710c55cba8fdd1.js
 1796468347 _expo/static/js/web/[id]-3897d7227722cf076550b3fb64c422ba.js
+1796505426 _expo/static/js/web/[id]-3914fafa8287ab767c99f5af7addf3e1.js
 1796081192 _expo/static/js/web/[id]-3b25ddcf73c6d6ccce050d4a1395ff69.js
 1796290561 _expo/static/js/web/[id]-3c1f6282dc6a5e2b46e27718330b7428.js
 1796165284 _expo/static/js/web/[id]-3e5822218cfcc3251dda7e76df938d94.js
@@ -540,6 +541,7 @@
 1796322005 _expo/static/js/web/index-f7a9e3c183454b2aeeb77f231dc2233c.js
 1796402454 _expo/static/js/web/index-fa5bcab7662d87923a76b82af3f3260e.js
 1796119889 _expo/static/js/web/index-fb633070a0e548f4a52e7a9e17ac681b.js
+1796505426 _expo/static/js/web/index-fbc330a0b324aa029ae99f1d39639ebe.js
 1796322005 _expo/static/js/web/kuponlarim-11eb67db70dd6c21a1ff0e0f4013db36.js
 1796286515 _expo/static/js/web/leagues-0fa6d68a58adc577d06ff8c4b02c14e1.js
 1796464107 _expo/static/js/web/leagues-15985a286ef6278ba12b067a9c73b9c6.js
