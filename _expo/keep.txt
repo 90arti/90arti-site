@@ -233,6 +233,7 @@
 1796916588 _expo/static/js/web/iletisim-d31af16053e2491875e166d8c180400c.js
 1796468347 _expo/static/js/web/iletisim-fb9ac1462441b2ae37abdccae67f044d.js
 1796834833 _expo/static/js/web/index-0088e0efd328504ddb4097b68c5642bc.js
+1797012202 _expo/static/js/web/index-0325b0193bde146c3ab71cda6ccbbcec.js
 1796996742 _expo/static/js/web/index-035f0b5656d54bde0d62ec3029053159.js
 1796671386 _expo/static/js/web/index-0747b35721bb0e92bd5def652153356b.js
 1797005725 _expo/static/js/web/index-0834a261e545fb62bf1a1e6f44a65cba.js
@@ -401,6 +402,7 @@
 1797005725 _expo/static/js/web/oran-gecmisi-bd13d0f14a52983c3d2488ce33d9db4b.js
 1796922570 _expo/static/js/web/oran-gecmisi-c3fe9ba280357bd14851bc87ee4f130e.js
 1796996742 _expo/static/js/web/oran-gecmisi-ef8de126aad236ea537ff849a99ac926.js
+1797012202 _expo/static/js/web/oran-gecmisi-fbf52f3400b63af2fba9fa558b754c9a.js
 1796999252 _expo/static/js/web/oran-gecmisi-fd950eb797b7d5c685935d4ce1038632.js
 1796673478 _expo/static/js/web/oranlar-197cd4a9d2de16bc9478a34f1d06724e.js
 1796834833 _expo/static/js/web/oranlar-1e2394bd9c98a39977d56dd14cba32e5.js
