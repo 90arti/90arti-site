@@ -245,6 +245,10 @@ function priorityOf(l) {
     const name = (l.name ?? '').toLowerCase();
     const ci = COUNTRY_RANK.indexOf(l.country ?? '');
     let score = 1000 + (ci < 0 ? 200 : ci * 5);
+    // İspanya alt ligleri (12 Aralık 2026, kullanıcıya gelen mesaj: Segunda/Tercera RFEF başka ülkelerin liglerinin altında çıkıyordu):
+    // İspanya'nın öteki liglerinin hemen altında, kendi sırasıyla (Primera → Segunda → Tercera RFEF)
+    if (l.country === 'Spain' && /rfef/.test(name) && !/women|femen|u19|juvenil/.test(name))
+        return score + 3 + (/segunda/.test(name) ? 0.3 : /tercera/.test(name) ? 0.6 : 0);
     // kademe: alt ligler, gençler, kadınlar, yedekler, hazırlık maçları aşağı
     if (/women|femen|feminin|frauen|kadın|w-league|nwsl|wsl|ladies|damallsvenskan|toppserien|liga f\b|division 1 féminine/.test(name))
         score += 3000;
@@ -269,6 +273,9 @@ const TOP_WOMEN = new Set([525, 1191]);
 function groupPriority(league, games) {
     const base = priorityOf(league);
     if (TOP_WOMEN.has(league.id))
+        return base;
+    // gruplu lig (İspanya Tercera RFEF - Group 5 gibi): bir grubun bütün maçlarında B takımı var diye o grup kardeşlerinden kopup aşağı düşmesin (12 Aralık 2026)
+    if (/ - group \d+$/i.test(league.name ?? ''))
         return base;
     if (games.length && games.every(g => MINOR.test(g.home?.name ?? '') || MINOR.test(g.away?.name ?? ''))) {
         return Math.max(base, 1000 + 2500 + (/friendl/i.test(league.name ?? '') ? 2000 : 0));
