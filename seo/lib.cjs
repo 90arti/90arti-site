@@ -222,12 +222,14 @@ function trJson(text) {
 const ORDER = [
     203, 204, 206, // Süper Lig, TFF 1. Lig (6 Kasım 2026, kullanıcı: Süper Lig'in hemen altında), Türkiye Kupası
     2, 3, 848, 531, // Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, UEFA Süper Kupa
+    1168, 15, // FIFA Kıtalararası Kupa, Kulüpler Dünya Kupası (16 Aralık 2026, kullanıcı: Maçkolik sırası)
     1, 4, 5, 9, 32, 960, 10, // Dünya Kupası, EURO, Uluslar Ligi, Copa América, elemeler, milli hazırlık maçları
-    525, 1191, // Kadınlar Şampiyonlar Ligi, Kadınlar Avrupa Kupası (11 Kasım 2026, kullanıcı: milli takım maçlarının altında)
     39, 140, 135, 78, 61, // 5 büyük lig: İngiltere, İspanya, İtalya, Almanya, Fransa
     40, 141, 136, 79, 62, // ikinci ligler: Championship, LaLiga 2, Serie B, 2. Bundesliga, Ligue 2
-    45, 48, 143, 137, 81, 66, // 5 büyük ülkenin kupaları (6 Kasım 2026, kullanıcı: 5 büyük ligden hemen sonra ikinci ligler gelsin)
+    45, 48, 137, 143, 81, 66, // 5 büyük ülkenin kupaları (İngiltere, İtalya, İspanya, Almanya, Fransa; Maçkolik sırası)
     88, 94, 144, 179, 307, 197, 218, 207, 235, 333, 119, 113, 103, 106, 345, 210, 286, 283, 172, 271, // diğer önemli ligler (Hollanda, Portekiz, Belçika, İskoçya, S. Arabistan…)
+    90, 96, 147, 181, // Hollanda, Portekiz, Belçika, İskoçya kupaları
+    525, 1191, // Kadınlar Şampiyonlar Ligi, Kadınlar Avrupa Kupası (16 Aralık 2026, kullanıcı: Maçkolik gibi büyük erkek lig ve kupalarının altında; önceden milli maçların altındaydı)
     205, 552, 553, 554, // TFF 2. Lig, 3. Lig grupları
     13, 11, 71, 128, 253, 262, 98, 292, 305, 301, 233, // Güney Amerika kupaları, Brezilya, Arjantin, ABD, Meksika, Japonya…
 ];
