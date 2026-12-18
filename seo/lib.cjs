@@ -224,14 +224,21 @@ const ORDER = [
     2, 3, 848, 531, // Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, UEFA Süper Kupa
     1168, 15, // FIFA Kıtalararası Kupa, Kulüpler Dünya Kupası (16 Aralık 2026, kullanıcı: Maçkolik sırası)
     1, 4, 5, 9, 32, 960, 10, // Dünya Kupası, EURO, Uluslar Ligi, Copa América, elemeler, milli hazırlık maçları
-    39, 140, 135, 78, 61, // 5 büyük lig: İngiltere, İspanya, İtalya, Almanya, Fransa
-    40, 141, 136, 79, 62, // ikinci ligler: Championship, LaLiga 2, Serie B, 2. Bundesliga, Ligue 2
-    45, 48, 137, 143, 81, 66, // 5 büyük ülkenin kupaları (İngiltere, İtalya, İspanya, Almanya, Fransa; Maçkolik sırası)
-    88, 94, 144, 179, 307, 197, 218, 207, 235, 333, 119, 113, 103, 106, 345, 210, 286, 283, 172, 271, // diğer önemli ligler (Hollanda, Portekiz, Belçika, İskoçya, S. Arabistan…)
-    90, 96, 147, 181, // Hollanda, Portekiz, Belçika, İskoçya kupaları
-    525, 1191, // Kadınlar Şampiyonlar Ligi, Kadınlar Avrupa Kupası (16 Aralık 2026, kullanıcı: Maçkolik gibi büyük erkek lig ve kupalarının altında; önceden milli maçların altındaydı)
+    // 18 Aralık 2026 (Gelen Mesajlar 289 + kullanıcı: "Maçkolik'teki sıraya göre yap, insanlar ona alışkın"): aşağısı Maçkolik'in
+    // 6-21 Aralık gün listelerindeki lig sırasından (Eredivisie/Portekiz/S. Arabistan/Belçika ikinci liglerin ÜSTÜNDE, Ligue 1 Bundesliga'dan önce)
+    39, 140, 135, 61, 78, // 5 büyük lig: İngiltere, İspanya, İtalya, Fransa, Almanya
+    45, 48, 137, 143, 81, 66, // 5 büyük ülkenin kupaları
+    88, 94, 307, 144, // Eredivisie, Portekiz, S. Arabistan, Belçika
+    90, 96, 147, // Hollanda, Portekiz, Belçika kupaları
+    17, 525, 1191, // AFC Şampiyonlar Ligi, Kadınlar Şampiyonlar Ligi, Kadınlar Avrupa Kupası
+    40, 136, 141, 79, 62, 89, // Championship, Serie B, LaLiga 2, 2. Bundesliga, Ligue 2, Eerste Divisie
+    18, 14, 46, // AFC Şampiyonlar Ligi 2, UEFA Gençlik Ligi, EFL Trophy
+    185, 181, 179, 218, 207, 103, 106, 197, 283, 333, 345, 332, 119, 113, 235, 286, 188, 98, // İskoçya kupaları + ligi, Avusturya, İsviçre, Norveç, Polonya, Yunanistan, Romanya, Ukrayna, Çekya, Slovakya, Danimarka, İsveç, Rusya, Sırbistan, Avustralya, Japonya
     205, 552, 553, 554, // TFF 2. Lig, 3. Lig grupları
-    13, 11, 71, 128, 253, 262, 98, 292, 305, 301, 233, // Güney Amerika kupaları, Brezilya, Arjantin, ABD, Meksika, Japonya…
+    253, 128, 71, 13, 11, 41, 110, 419, 290, // MLS, Arjantin, Brezilya, Libertadores, Sudamericana, League One, Galler, Azerbaycan, İran
+    95, 80, 208, 145, 138, 942, 943, 200, 186, 12, 20, 301, 202, 233, 271, 1240, 210, 42, 180, 172, // ikinci/üçüncü ligler, Fas, Cezayir, CAF kupaları, BAE, Tunus, Mısır, Macaristan, U19 Ligi, Hırvatistan…
+    44, 142, 82, 139, 190, // kadın ligleri (WSL, Liga F, Frauen Bundesliga, Serie A Kadınlar, A-Lig Kadınlar)
+    107, 219, 284, 242, 99, 310, 262, 292, 305, // Polonya 1. Lig, Avusturya 2., Romanya 2., Ekvador, J2, Arnavutluk, Meksika, K. Kore…
 ];
 exports.PRIORITY = Object.fromEntries(ORDER.map((id, i) => [id, i + 1]));
 const COUNTRY_RANK = ['World', 'Turkey', 'England', 'Spain', 'Italy', 'Germany', 'France', 'Netherlands', 'Portugal', 'Belgium', 'Scotland',
@@ -279,7 +286,12 @@ function groupPriority(league, games) {
     // gruplu lig (İspanya Tercera RFEF - Group 5 gibi): bir grubun bütün maçlarında B takımı var diye o grup kardeşlerinden kopup aşağı düşmesin (12 Aralık 2026)
     if (/ - group \d+$/i.test(league.name ?? ''))
         return base;
-    if (games.length && games.every(g => MINOR.test(g.home?.name ?? '') || MINOR.test(g.away?.name ?? ''))) {
+    // elle sıraladığımız ligler (Eredivisie, LaLiga 2…) yalnız hazırlık maçları (10) hariç yerinden oynamaz (18 Aralık 2026, Gelen Mesajlar 289:
+    // Eredivisie'de günün tek maçı Telstar - Willem II idi, "Willem II" B takımı sanılıp lig listenin en altına düşüyordu)
+    if (exports.PRIORITY[league.id] && league.id !== 10)
+        return base;
+    const minor = (n) => MINOR.test(n) && !/willem ii$/i.test(n);
+    if (games.length && games.every(g => minor(g.home?.name ?? '') || minor(g.away?.name ?? ''))) {
         return Math.max(base, 1000 + 2500 + (/friendl/i.test(league.name ?? '') ? 2000 : 0));
     }
     return base;
