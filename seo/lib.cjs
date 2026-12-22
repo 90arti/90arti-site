@@ -233,7 +233,7 @@ const ORDER = [
     17, 525, 1191, // AFC Şampiyonlar Ligi, Kadınlar Şampiyonlar Ligi, Kadınlar Avrupa Kupası
     40, 136, 141, 79, 62, 89, // Championship, Serie B, LaLiga 2, 2. Bundesliga, Ligue 2, Eerste Divisie
     18, 14, 46, // AFC Şampiyonlar Ligi 2, UEFA Gençlik Ligi, EFL Trophy
-    185, 181, 179, 218, 207, 103, 106, 197, 283, 333, 345, 332, 119, 113, 235, 286, 188, 98, // İskoçya kupaları + ligi, Avusturya, İsviçre, Norveç, Polonya, Yunanistan, Romanya, Ukrayna, Çekya, Slovakya, Danimarka, İsveç, Rusya, Sırbistan, Avustralya, Japonya
+    185, 181, 179, 218, 207, 103, 106, 197, 199, 826, 283, 333, 345, 332, 119, 113, 235, 286, 188, 98, // İskoçya kupaları + ligi, Avusturya, İsviçre, Norveç, Polonya, Yunanistan (+ Yunanistan Kupası 199, Suudi Süper Kupa 826: 22 Aralık 2026 kullanıcı, İran'ın üstünde), Romanya, Ukrayna, Çekya, Slovakya, Danimarka, İsveç, Rusya, Sırbistan, Avustralya, Japonya
     205, 552, 553, 554, // TFF 2. Lig, 3. Lig grupları
     253, 128, 71, 13, 11, 41, 110, 419, 290, // MLS, Arjantin, Brezilya, Libertadores, Sudamericana, League One, Galler, Azerbaycan, İran
     95, 80, 208, 145, 138, 942, 943, 200, 186, 12, 20, 301, 202, 233, 271, 1240, 210, 42, 180, 172, // ikinci/üçüncü ligler, Fas, Cezayir, CAF kupaları, BAE, Tunus, Mısır, Macaristan, U19 Ligi, Hırvatistan…
