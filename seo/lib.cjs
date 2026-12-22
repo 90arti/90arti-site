@@ -227,7 +227,7 @@ const ORDER = [
     // 18 Aralık 2026 (Gelen Mesajlar 289 + kullanıcı: "Maçkolik'teki sıraya göre yap, insanlar ona alışkın"): aşağısı Maçkolik'in
     // 6-21 Aralık gün listelerindeki lig sırasından (Eredivisie/Portekiz/S. Arabistan/Belçika ikinci liglerin ÜSTÜNDE, Ligue 1 Bundesliga'dan önce)
     39, 140, 135, 61, 78, // 5 büyük lig: İngiltere, İspanya, İtalya, Fransa, Almanya
-    45, 48, 137, 143, 81, 66, // 5 büyük ülkenin kupaları
+    45, 48, 137, 547, 143, 81, 66, // 5 büyük ülkenin kupaları (547 İtalya Süper Kupası, 22 Aralık 2026 kullanıcı: Inter - Lazio çok aşağıdaydı)
     88, 94, 307, 144, // Eredivisie, Portekiz, S. Arabistan, Belçika
     90, 96, 147, // Hollanda, Portekiz, Belçika kupaları
     17, 525, 1191, // AFC Şampiyonlar Ligi, Kadınlar Şampiyonlar Ligi, Kadınlar Avrupa Kupası
