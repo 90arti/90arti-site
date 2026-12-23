@@ -320,8 +320,10 @@ function lgHead(country, name, tr) {
 }
 // sezon adı: takvim yılı ligleri tek yıl (Brezilya 2026), API'nin bitiş yılıyla adlandırdığı sezon (Japonya 2027 = 2026/27)
 // (9 Kasım 2026: lig sayfası bunu kullanmıyordu → Japonya "2027/28", Brezilya "2026/27" yazıyordu)
-const CAL_YEAR = [71, 72, 128, 253, 113, 103, 292, 169];
+const CAL_YEAR = [71, 72, 128, 253, 113, 103, 292, 169, 90010, 90012]; // 90010 Millî Küme, 90012 Türkiye Futbol Şampiyonası (tek yıllık, 24 Aralık 2026)
 function leagueSeasonLabel(id, season) {
+    if (id === 90011 && season === 1951)
+        return '1952'; // İstanbul Ligi: 1951-52 oynanmadı, 1952 tek yıllık sezon 1951'e yazıldı
     if (CAL_YEAR.includes(id))
         return String(season);
     const y = season > new Date().getFullYear() ? season - 1 : season;
