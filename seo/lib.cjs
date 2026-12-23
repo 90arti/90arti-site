@@ -220,7 +220,7 @@ function trJson(text) {
 // Maç listesinde lig sırası (Maçkolik/Flashscore düzenine yakın).
 // Önce elle sıraladığımız ligler, sonra ülke önemi + lig kademesi.
 const ORDER = [
-    203, 204, 206, // Süper Lig, TFF 1. Lig (6 Kasım 2026, kullanıcı: Süper Lig'in hemen altında), Türkiye Kupası
+    203, 204, 206, 551, // Süper Lig, TFF 1. Lig (6 Kasım 2026, kullanıcı: Süper Lig'in hemen altında), Türkiye Kupası, Süper Kupa (24 Aralık 2026, kullanıcı: GS - Konya altlarda kalmıştı)
     2, 3, 848, 531, // Şampiyonlar Ligi, Avrupa Ligi, Konferans Ligi, UEFA Süper Kupa
     1168, 15, // FIFA Kıtalararası Kupa, Kulüpler Dünya Kupası (16 Aralık 2026, kullanıcı: Maçkolik sırası)
     1, 4, 5, 9, 32, 960, 10, // Dünya Kupası, EURO, Uluslar Ligi, Copa América, elemeler, milli hazırlık maçları
