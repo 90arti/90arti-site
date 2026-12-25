@@ -237,6 +237,7 @@
 1798101872 _expo/static/js/web/index-d885c9ba142c61c85daac0fb2a8f5368.js
 1798015182 _expo/static/js/web/index-d9527699db1a0db6a4a80e387e414070.js
 1798065128 _expo/static/js/web/index-e862d784b8f608a0eb8d760a4b41a0d4.js
+1798201524 _expo/static/js/web/index-fb19a1290915565de8cc1fda8002341a.js
 1797625228 _expo/static/js/web/index-ffa57220542c919a187530686556295a.js
 1797952619 _expo/static/js/web/leagues-00767ff7696bf706ee72b0216e886332.js
 1798115098 _expo/static/js/web/leagues-0ba679ef722b3a7ee99de3e0616b48b3.js
@@ -293,6 +294,7 @@
 1797680318 _expo/static/js/web/oran-gecmisi-c675e06cec676f38899839328ab9b2df.js
 1797617125 _expo/static/js/web/oran-gecmisi-da7740204bccf101072ac53be426e2eb.js
 1798115098 _expo/static/js/web/oran-gecmisi-eb0ec0a18b45c75ea55691058a7726ff.js
+1798201524 _expo/static/js/web/oran-gecmisi-ec60909295c95b605c1ec44663e27ce5.js
 1797984021 _expo/static/js/web/oran-gecmisi-ffdd0e11b5086073c656f1742af78716.js
 1798115098 _expo/static/js/web/oranlar-633471b8c2538609c962e18e0ef09d6b.js
 1797984021 _expo/static/js/web/oranlar-ad33157c72dcfad4eacfafd4b9aa2e82.js
