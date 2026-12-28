@@ -140,6 +140,8 @@ const WORD_RE = new RegExp(`(^|[\\s\\-(])(${WORDS.map(([a]) => ESC(a)).join('|')
 const WORD_MAP = new Map(WORDS);
 const cache = new Map();
 function trTeam(name) {
+    if (globalThis.__en)
+        return name ?? ''; // İngilizcede adlar kaynaktaki hâliyle
     if (!name)
         return name ?? '';
     const hit = cache.get(name);
@@ -199,6 +201,8 @@ const KEYS_RE = /"(name|home_name|away_name|team_name)"(\s*):(\s*)"((?:[^"\\]|\\
 // araması (ANY) telefonda (Hermes, JIT yok) metnin her harfinde yüzlerce adı deniyordu: 146 KB dakika istatistiğinde ~0,8-1,1 sn.
 // Kaldırıldı: yalnız ad alanlarının değeri (önbellekli trTeam) çevrilir; sonuç birebir aynı, süre ~2 ms.
 function trJson(text) {
+    if (globalThis.__en)
+        return text;
     if (!text.includes('name"'))
         return text; // ad alanı yoksa (haber başlıkları…) hiç bakma
     return text.replace(KEYS_RE, (all, k, s1, s2, v) => {
@@ -337,7 +341,8 @@ exports.isDirGroup = isDirGroup;
 // (29 Kasım 2026, kullanıcı mesajı: "Türkiye ikinci ligi kırmızı ve beyaz grup gibi ayırsanız"). Anahtar haftasız grup adı.
 const weekGroup = (r) => { const m = r?.match(/^(.*\b(?:Red|White|Kırmızı|Beyaz) Group)\s*-\s*\d+$/i); return m ? m[1] : null; };
 exports.weekGroup = weekGroup;
-function roundTR(r) {
+function roundTR(r) { return rndEn(roundTR0(r)); }
+function roundTR0(r) {
     if (!r)
         return '';
     let m = r.match(/Regular Season - (\d+)/i);
