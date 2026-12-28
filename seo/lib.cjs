@@ -1,7 +1,4 @@
 "use strict";
-// Takım adlarının Türkçe karşılıkları (6 Kasım 2026, kullanıcı: "Sparta Praha" değil "Sparta Prag"; Maçkolik Türkçe yazıyor).
-// Veri kaynakları (API-Football, Sportmonks) adları yerel/İngilizce veriyor. Veritabanındaki ad DEĞİŞMEZ (eşleştirme kodları ona bakıyor);
-// yalnız ekranda ve bildirim metninde çevrilir. Bu dosyanın aynısı sunucuda: supabase/functions/sync/teamnames.ts (değişince ikisini de güncelle).
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.weekGroup = exports.isDirGroup = exports.COUNTRY_TR = exports.PRIORITY = void 0;
 exports.trTeam = trTeam;
@@ -13,6 +10,10 @@ exports.lgHead = lgHead;
 exports.leagueSeasonLabel = leagueSeasonLabel;
 exports.roundTR = roundTR;
 exports.roundGeneric = roundGeneric;
+const rndEn = (v) => v;
+// Takım adlarının Türkçe karşılıkları (6 Kasım 2026, kullanıcı: "Sparta Praha" değil "Sparta Prag"; Maçkolik Türkçe yazıyor).
+// Veri kaynakları (API-Football, Sportmonks) adları yerel/İngilizce veriyor. Veritabanındaki ad DEĞİŞMEZ (eşleştirme kodları ona bakıyor);
+// yalnız ekranda ve bildirim metninde çevrilir. Bu dosyanın aynısı sunucuda: supabase/functions/sync/teamnames.ts (değişince ikisini de güncelle).
 // Tam ad → Türkçe (kulüpler; Maçkolik/Türk basınında yerleşik kullanım)
 const EXACT = {
     // basketbol / voleybol (6 Kasım 2026, kullanıcı: Maçkolik'te Kızılyıldız, Beşiktaş; kaynakta Türkçe harfsiz / sponsorlu)
